@@ -103,7 +103,7 @@ buildTable();
 const selects = ['s0','s1','s2'].map(id => document.getElementById(id));
 selects.forEach((s, i) => {
   s.innerHTML = '<option value="">-- candidat ' + (i+1) + ' --</option>' +
-    DATA.rows.map((r, idx) => '<option value="' + idx + '"' + (i === idx ? ' selected' : '') + '>' + esc(r.name) + ' (' + esc(r.poll) + ')</option>').join('');
+    DATA.rows.map((r, idx) => '<option value="' + idx + '">' + esc(r.name) + ' (' + esc(r.poll) + ')</option>').join('');
 });
 function applyFilter() {
   const sel = selects.map(s => s.value === '' ? null : parseInt(s.value)).filter(x => x !== null);
