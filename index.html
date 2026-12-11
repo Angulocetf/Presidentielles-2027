@@ -228,7 +228,7 @@ function applyFilter() {
   document.getElementById('info').textContent = shown + (shown === DATA.rows.length ? ' candidats affichés' : ' candidat(s) en mode comparaison');
 }
 document.getElementById('apply').addEventListener('click', () => { applyFilter(); saveHash(); });
-document.getElementById('reset').addEventListener('click', () => { selects.forEach(s => s.value = ''); applyFilter(); saveHash(); });
+document.getElementById('reset').addEventListener('click', () => { selects.forEach(s => s.value = ''); catSel = -1; catSelect.value = '-1'; buildTable(); saveHash(); });
 selects.forEach(s => s.addEventListener('change', () => { applyFilter(); saveHash(); }));
 
 // filtre par catégorie
@@ -327,6 +327,8 @@ buildTable();
 
 // panneau d'infos : ouvert par défaut sur desktop, replié sur mobile
 document.getElementById('infosPanel').open = window.matchMedia('(min-width: 769px)').matches;
+// mode réduit par défaut sur mobile
+if (window.matchMedia('(max-width: 768px)').matches) { t.classList.add('reduced'); tgl.textContent = 'Agrandir'; }
 </script>
 </body>
 </html>
