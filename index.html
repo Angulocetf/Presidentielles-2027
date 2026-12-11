@@ -136,15 +136,15 @@
 </header>
 
 <div class="bar">
-  <strong>Mode comparaison :</strong>
+  <button id="toggleFix" class="secondary">Réduire</button>
+  <button id="reset" class="secondary">Tout afficher</button>
+  <strong>Comparer :</strong>
   <select id="s0"></select><select id="s1"></select><select id="s2"></select>
   <button id="apply">Comparer ces candidats</button>
-  <button id="reset" class="secondary">Tout afficher</button>
   <select id="cat"></select>
   <input type="text" id="q" placeholder="Rechercher dans les mesures..." />
   <button id="csv" class="secondary">Export CSV</button>
   <button id="newsBtn" class="secondary">Quoi de neuf</button>
-  <button id="toggleFix" class="secondary">Réduire colonnes fixes</button>
   <span class="info" id="info">25 candidats affichés</span>
 </div>
 
@@ -314,7 +314,7 @@ function loadHash() {
 const tgl = document.getElementById('toggleFix');
 tgl.addEventListener('click', () => {
   const r = t.classList.toggle('reduced');
-  tgl.textContent = r ? 'Agrandir colonnes fixes' : 'Réduire colonnes fixes';
+  tgl.textContent = r ? 'Agrandir' : 'Réduire';
 });
 
 // ascenseur horizontal fixe (desktop) synchronisé
