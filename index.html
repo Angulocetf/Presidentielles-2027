@@ -92,26 +92,47 @@
     table.reduced th.parr::after { content: 'Parr.'; font-size: 10px; }
     table.reduced td.feas, table.reduced th.feas { left: 104px; }
   }
+  /* v3 : lisibilité mobile, panneau repliable */
+  header p.lead { font-size: 13px; }
+  details.infodet { background: #fff; border: 1px solid #d0d0d0; border-radius: 8px; margin-top: 8px; }
+  details.infodet > summary { cursor: pointer; padding: 8px 12px; font-size: 13px; font-weight: bold; color: #44546A; }
+  details.infodet > summary::before { content: '▶ '; font-size: 10px; }
+  details.infodet[open] > summary::before { content: '▼ '; }
+  details.infodet .inner { padding: 0 12px 10px; }
+  details.infodet .strip { margin-top: 6px; }
+  @media (max-width: 768px) {
+    header p.lead { font-size: 12px; }
+    details.infodet > summary { font-size: 12px; padding: 7px 10px; }
+    .strip { font-size: 11px; padding: 6px 10px; }
+    .bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .bar > * { flex: 0 0 auto; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Présidentielle 2027 - Dashboard candidats x 32 sous-catégories</h1>
-  <p>Candidats triés par moyenne des sondages (moyenne pondérée Sondax, 15 sondages de 8 instituts reconnus, au 11/12/2026, marge d'erreur environ ±2,8 pts). Dernier sondage publié, Ifop 7-9/12/2026 (1 884 pers.) : 1er tour Le Pen 31,0, Mélenchon 18,0, Lisnard 17,0 ; au second tour, Ifop 09/12 donne Le Pen-Lisnard 50-50 et Odoxa 08/12 donne Lisnard vainqueur 53-47, premier scénario depuis mars à donner le RN perdant. Données extraites des programmes publiés et de la presse.</p>
-  <div class="legend">
-    <span><span class="sw" style="background:#303030"></span>Mesure sourcée (noir)</span>
-    <span><span class="sw" style="background:#C00000"></span>Source moins sûre (rouge)</span>
-    <span><span class="sw" style="background:#FFF2CC;border:1px solid #d0d0d0"></span>À compléter (jaune)</span>
-    <span><span class="sw" style="background:#2E7D32"></span>Faisabilité: cohérent (vert)</span>
-    <span><span class="sw" style="background:#F9A825"></span>Faisabilité: mitigé (jaune)</span>
-    <span><span class="sw" style="background:#C00000"></span>Faisabilité: incohérent (rouge)</span>
-    <span><span class="sw" style="background:#d0d0d0"></span>Faisabilité: non évalué (gris)</span>
-  </div>
-  <p style="font-size:11px;color:#626262;margin-top:6px">Colonne Faisabilité renseignée uniquement quand un organisme indépendant a publié une analyse du programme du candidat (IFE/OFCE, Institut Montaigne, Terra Nova, Institut de l'entreprise, iFRAP). Le HCFP, la Cour des comptes, l'INSEE, la CNCCFP et le Conseil constitutionnel n'évaluent pas les programmes des candidats et ne figurent pas comme évaluateurs.</p>
-  <div class="strip"><b>Calendrier :</b><span>débat droite/centre (Lisnard, Philippe, Retailleau, Attal) le 12/01/2027 · décret de convocation au plus tard le 07/02/2027 (ouverture du recueil de parrainages) · clôture des parrainages le 12/03/2027 à 18h · liste officielle des candidats au plus tard le 26/03/2027 · 1er tour le 18/04/2027 · 2nd tour le 02/05/2027</span></div>
-  <div class="strip"><b>Derniers duels de 2nd tour testés :</b><span>Le Pen-Mélenchon 67-33, Le Pen-Philippe 57-43, Le Pen-Glucksmann 56-44, Le Pen-Lisnard 50-50 (Ifop, 09/12/2026) ; Odoxa 08/12/2026 : Lisnard bat Le Pen 53-47, premier scénario depuis mars à donner le RN perdant</span></div>
-  <div class="strip"><b>Parrainages :</b><span>recueil officiel non ouvert au 11/12/2026 (0 validé) ; la colonne indique les promesses annoncées par les camps (election-presidentielle-francaise-2027.fr, nov. 2026 ; Polony au 06/12/2026) ; 500 signatures requises venant d'au moins 30 départements</span></div>
-  <div class="strip"><b>Retraits récents :</b><span>Bernard Cazeneuve, retiré le 02/12/2026</span></div>
+  <p class="lead">Moyenne Sondax au 11/12/2026 (15 sondages, 8 instituts, ±2,8 pts). Dernier sondage Ifop 7-9/12 : 1er tour Le Pen 31,0, Mélenchon 18,0, Lisnard 17,0 ; 2nd tour Le Pen-Lisnard 50-50 (Ifop 09/12), Lisnard vainqueur 53-47 (Odoxa 08/12).</p>
+  <details class="infodet" id="infosPanel">
+    <summary>Légende, sources, calendrier, duels, parrainages, retraits, quoi de neuf</summary>
+    <div class="inner">
+      <div class="legend">
+        <span><span class="sw" style="background:#303030"></span>Mesure sourcée (noir)</span>
+        <span><span class="sw" style="background:#C00000"></span>Source moins sûre (rouge)</span>
+        <span><span class="sw" style="background:#FFF2CC;border:1px solid #d0d0d0"></span>À compléter (jaune)</span>
+        <span><span class="sw" style="background:#2E7D32"></span>Faisabilité: cohérent (vert)</span>
+        <span><span class="sw" style="background:#F9A825"></span>Faisabilité: mitigé (jaune)</span>
+        <span><span class="sw" style="background:#C00000"></span>Faisabilité: incohérent (rouge)</span>
+        <span><span class="sw" style="background:#d0d0d0"></span>Faisabilité: non évalué (gris)</span>
+      </div>
+      <p style="font-size:11px;color:#626262;margin-top:6px">Colonne Faisabilité renseignée uniquement quand un organisme indépendant a publié une analyse du programme du candidat (IFE/OFCE, Institut Montaigne, Terra Nova, Institut de l'entreprise, iFRAP). Le HCFP, la Cour des comptes, l'INSEE, la CNCCFP et le Conseil constitutionnel n'évaluent pas les programmes des candidats et ne figurent pas comme évaluateurs. Données extraites des programmes publiés et de la presse.</p>
+      <div class="strip"><b>Calendrier :</b><span>débat droite/centre (Lisnard, Philippe, Retailleau, Attal) le 12/01/2027 · décret de convocation au plus tard le 07/02/2027 (ouverture du recueil de parrainages) · clôture des parrainages le 12/03/2027 à 18h · liste officielle des candidats au plus tard le 26/03/2027 · 1er tour le 18/04/2027 · 2nd tour le 02/05/2027</span></div>
+      <div class="strip"><b>Derniers duels de 2nd tour testés :</b><span>Le Pen-Mélenchon 67-33, Le Pen-Philippe 57-43, Le Pen-Glucksmann 56-44, Le Pen-Lisnard 50-50 (Ifop, 09/12/2026) ; Odoxa 08/12/2026 : Lisnard bat Le Pen 53-47, premier scénario depuis mars à donner le RN perdant</span></div>
+      <div class="strip"><b>Parrainages :</b><span>recueil officiel non ouvert au 11/12/2026 (0 validé) ; la colonne indique les promesses annoncées par les camps (election-presidentielle-francaise-2027.fr, nov. 2026 ; Polony au 06/12/2026) ; 500 signatures requises venant d'au moins 30 départements</span></div>
+      <div class="strip"><b>Retraits récents :</b><span>Bernard Cazeneuve, retiré le 02/12/2026</span></div>
+      <div id="newsPanel"></div>
+    </div>
+  </details>
 </header>
 
 <div class="bar">
@@ -126,7 +147,6 @@
   <button id="toggleFix" class="secondary">Réduire colonnes fixes</button>
   <span class="info" id="info">25 candidats affichés</span>
 </div>
-<div id="newsPanel"></div>
 
 <div class="wrap"><table id="t"></table></div>
 <div id="hscroll"><div id="hscrollInner"></div></div>
@@ -272,7 +292,7 @@ document.getElementById('csv').addEventListener('click', () => {
 // quoi de neuf
 const newsPanel = document.getElementById('newsPanel');
 newsPanel.innerHTML = '<b>Dernières mises à jour</b><ul>' + DATA.news.map(n => '<li><b>' + esc(n.d) + '</b> : ' + esc(n.t) + '</li>').join('') + '</ul>';
-document.getElementById('newsBtn').addEventListener('click', () => newsPanel.classList.toggle('open'));
+document.getElementById('newsBtn').addEventListener('click', () => { document.getElementById('infosPanel').open = true; newsPanel.classList.toggle('open'); });
 
 // état dans l'URL
 function saveHash() {
@@ -304,6 +324,9 @@ window.addEventListener('resize', () => { hsIn.style.width = wrap.scrollWidth + 
 
 loadHash();
 buildTable();
+
+// panneau d'infos : ouvert par défaut sur desktop, replié sur mobile
+document.getElementById('infosPanel').open = window.matchMedia('(min-width: 769px)').matches;
 </script>
 </body>
 </html>
